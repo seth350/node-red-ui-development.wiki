@@ -6,6 +6,8 @@ When custom functionality in Node-RED is required, most users will start writing
 + It can be debugged, which will simplify troubleshooting the code.
 + ...
 
+**CAUTION:** Make sure the required functionality doesn't exist already in Node-RED (search on [flows.nodered.org](https://flows.nodered.org/), search on the web ...).  And perhaps something similar exists, but it isn't quite 100% what you are looking for.  In that case it might be worth contributing to that other node, by creating a pull-request for that node.   **TODO explain pull request way of working**
+
 The next sections will explain step-by-step how to setup and develop a new custom node.
 
 # NPM and Github accounts
@@ -45,6 +47,8 @@ You can now create the required files in the empty Github repository.  For a bas
 Advanced developers will use [Git](https://git-scm.com/) commands to create those files.  However novice users can do this easier in the Github web interface, by clicking the *'Create new file'* button.
 
 # Publish node on NPM
+NPM is an platform to simplify sharing Javascript modules (called nodes) among users.  NPM is also a command line tool, which is installed automatically when NodeJs is being installed. 
+
 As soon as the node is working fine, it is time to publish it on NPM (to be used by the community).  This can be done on any system where NPM has been installed, since it will publish the files located in the Github repository.  This means that the custom node files don't have to be available on the system itself...
 1. Make sure that a new version number has been updated in the package.json file, otherwise an error will occur.
 1. Logon to NPM by using command ```npm login```, which will ask for your credentials (NPM user name, password, ...).  Note that this is only required once, i.e. the first time that NPM is used on this system.
