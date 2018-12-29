@@ -43,3 +43,15 @@ You can now create the required files in the empty Github repository.  For a bas
 + **Package JSON file** that contains information (node version, dependencies, ...) used by NPM to install the node somewhere.
 
 Advanced developers will use [Git](https://git-scm.com/) commands to create those files.  However novice users can do this easier in the Github web interface, by clicking the *'Create new file'* button.
+
+# Publish node on NPM
+As soon as the node is working fine, it is time to publish it on NPM (to be used by the community).  This can be done on any system where NPM has been installed, since it will publish the files located in the Github repository.  This means that the custom node files don't have to be available on the system itself...
+1. Make sure that a new version number has been updated in the package.json file, otherwise an error will occur.
+1. Logon to NPM by using command ```npm login```, which will ask for your credentials (NPM user name, password, ...).  Note that this is only required once, i.e. the first time that NPM is used on this system.
+1. Execute command ```npm publish https://github.com/<github user name>/<github repository name>/tarball/master```, where you have to fill in your Github information.
+1. Check on ```https://www.npmjs.com/package/<package name>``` whether the new version has been published in the NPM registry.  Note that this can take several minutes.
+1. Check on ```https://flows.nodered.org/node/<package name>``` whether the Node-RED registry has been detected the new NPM package version.  Note that this can take up to one hour.  If it takes much longer, you can logon (using your Github account) into this page and click the *'Request Refresh'* button:
+
+   ![image](https://user-images.githubusercontent.com/14224149/50531332-73165c80-0b08-11e9-90ab-a5f4373b59f7.png)
+
+1. As soon as the Node-RED registry has detected the new package version, the custom node should be available also in the *'Manage Palette'* menu of the Node-RED flow editor.
